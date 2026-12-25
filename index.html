@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>محل الألعاب</title>
+<meta name="claude:search" content="لعبة أطفال ثلاثية الأبعاد بالعربي: محل ألعاب فيه ٢٤ لعبة على ٣ أقسام، الطفل يجرّبها ويدفع تمنها بالعملات ويلعب بكل واحدة ١٠ مراحل ويجمع النجوم. A 3D Arabic toy shop game for kids under 9: browse shelves, count coins to buy, then play 10 levels with each toy (car, football, bowling, foam blaster, teddy, claw machine). Bright yellow, red and teal shop.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a1d12;--red:#d9331f;--yel:#ffc62e;--teal:#0d7f78;--cream:#fff6e4}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#ffcf4a;overscroll-behavior:none}
+body{color:var(--ink);font:700 17px/1.45 "Baloo Bhaijaan 2",Tahoma,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid #2f7de0;outline-offset:3px}
+h1,h2{font-family:Lalezar,"Baloo Bhaijaan 2",Tahoma,sans-serif;font-weight:400;margin:0;line-height:1.1}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:8px 22px;border-radius:20px;background:var(--red);color:#fff;font-weight:800;font-size:20px;box-shadow:0 5px 0 #97200f;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #97200f}
+.btn.y{background:var(--yel);color:var(--ink);box-shadow:0 5px 0 #cf8d00}.btn.t{background:var(--teal);box-shadow:0 5px 0 #075550}
+.btn.w{background:#fff;color:var(--ink);box-shadow:0 5px 0 #e0c89c}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="cv" aria-label="محل الألعاب"></canvas>
+<style>
+#top{position:fixed;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;pointer-events:none}
+#top>*{pointer-events:auto}
+#coins{display:flex;align-items:center;gap:8px;height:52px;padding:0 8px 0 16px;border-radius:26px;background:#fff;font-size:24px;font-weight:800;box-shadow:0 4px 0 #e0c89c;flex-direction:row-reverse}
+#coins.b{animation:b .35s}@keyframes b{40%{transform:scale(1.18)}}
+#tabs{display:flex;background:var(--ink);border-radius:26px;padding:4px}
+#tabs button{height:44px;padding:0 18px;border-radius:22px;background:none;color:#fff;font-size:18px;font-weight:800;white-space:nowrap}
+#tabs button[aria-pressed=true]{background:var(--yel);color:var(--ink)}
+.ic{width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 0 #e0c89c;padding:0}
+#say{position:fixed;top:76px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;width:max-content;max-width:min(92vw,620px);padding:8px 18px;border-radius:18px;background:#fff;font-size:18px;line-height:1.35;text-align:center;pointer-events:none;box-shadow:0 4px 0 #0002}
+#say i{width:26px;height:26px;border-radius:50%;border:3px solid var(--ink);flex:none}
+#goal{position:fixed;top:72px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:5px 14px;border-radius:18px;background:var(--ink);color:#fff;font-size:16px;font-weight:800;white-space:nowrap;pointer-events:none;width:max-content}#goal>*{flex:none}#goal div{display:flex;gap:1px}#goal.b div{animation:b .3s}
+body:has(#goal:not([hidden])) #say{top:118px}
+button#coins{font-family:inherit;color:var(--ink)}
+@media(max-height:559px){#goal{left:auto;right:12px;transform:none}body:has(#goal:not([hidden])) #say{top:70px;left:12px;transform:none;max-width:50vw}}
+#info{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#3a1d1299}#info>div{width:min(100%,440px);background:#fff;border-radius:28px;padding:20px;text-align:center}#info h2{font-size:32px;margin-bottom:12px}#info li{display:flex;align-items:center;gap:12px;padding:12px 4px;font-size:19px;text-align:start}#info ul{list-style:none;margin:0 0 14px;padding:0}#info li span{margin-inline-start:auto;white-space:nowrap;font-weight:800;color:#8a5200}#info .btn{width:100%}
+@media(max-width:480px){#top{padding:10px 8px;gap:4px}#tabs button{padding:0 11px;font-size:16px}#coins{font-size:20px;height:48px;padding:0 6px 0 12px}.ic{width:46px;height:46px}#top .g{gap:4px!important}#say{font-size:16px;padding:7px 14px}}
+</style>
+<div id="goal" hidden></div>
+<div id="top" hidden><button id="coins" aria-label="بنكسب العملات إزاي"><span id="cn">٠</span></button><div id="tabs"><button id="t-shop">المحل</button><button id="t-room">أوضتي</button></div><div class="g" style="display:flex;gap:8px"><button class="ic" id="mute" aria-label="الصوت"></button><button class="ic" id="gear" aria-label="الإعدادات"></button></div></div>
+<div id="say" role="status" hidden></div>
+<style>
+#bot{position:fixed;inset:auto 0 0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 12px 16px;pointer-events:none}#bot>*{pointer-events:auto}
+#acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#acts .a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:84px;height:84px;padding:4px;border-radius:22px;background:#fff;font-size:16px;font-weight:800;box-shadow:0 5px 0 #0003}#acts .a:active{transform:translateY(4px);box-shadow:none}
+#dp{display:flex;gap:8px;direction:ltr}#dp button{width:60px;height:60px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 5px 0 #0003;padding:0}#dp button:active{transform:translateY(4px);box-shadow:none}
+#ctl{display:flex;gap:10px 14px;flex-wrap:wrap;justify-content:center;align-items:center}
+#q{display:flex;gap:4px;direction:ltr;flex-wrap:wrap;justify-content:center;min-height:36px;max-width:360px}#q span{width:34px;height:34px;border-radius:10px;background:var(--cream);display:grid;place-items:center}#q span.on{background:var(--yel)}
+#look{width:min(100%,520px);background:#fff;border-radius:28px;padding:18px 20px 20px;text-align:center;box-shadow:0 6px 0 #0002}
+#look h2{font-size:36px}#look p{margin:4px 0 14px;font-size:18px}.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.row .btn{flex:1 1 150px}
+#lvs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}#lvs button{position:relative;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:22px;font-weight:800;background:#fff0c4}#lvs .now{background:var(--yel);box-shadow:0 0 0 4px var(--ink)}#lvs .lock{background:#efe6d6;color:#8b7a66;cursor:default}
+#save{margin-bottom:14px}#save div{height:20px;border-radius:10px;background:#efe0c2;overflow:hidden;margin-bottom:4px}#save b{display:block;height:100%;border-radius:10px;background:var(--yel)}
+#won{display:flex;gap:8px 20px;justify-content:center;flex-wrap:wrap;margin:8px 0 14px;font-size:19px}#won>span{display:flex;align-items:center;gap:6px}
+#bot:has(#deps){flex-direction:row;flex-wrap:wrap-reverse;justify-content:center}#look .btn.w{background:#fff0c4}
+#deps{display:flex;gap:6px;width:min(100%,620px)}#deps button{flex:1;min-height:58px;padding:4px 6px;border-radius:18px;background:#fff;font-size:17px;line-height:1.2;font-weight:800;box-shadow:0 5px 0 #0003}#deps button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 5px 0 #97200f}#gift{min-height:50px;font-size:18px;animation:g .7s infinite alternate}@keyframes g{to{transform:scale(1.05)}}
+#decos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}#decos button{background:var(--cream);border-radius:16px;padding:8px 2px;font-size:16px;line-height:1.2}#decos .on{box-shadow:0 0 0 4px var(--teal)}#decos i{display:block;height:46px;margin:0 6px 6px;border-radius:10px}#decos small{font-size:13px;display:block}
+@media(max-height:559px){#lvs button{height:44px}#lvs{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin-bottom:8px}#look{width:min(100%,640px)!important}#deps button{min-height:46px}#won{margin:2px 0 8px}}
+#pay{width:min(100%,560px);background:var(--cream);border-radius:28px;padding:14px 16px 18px;text-align:center;box-shadow:0 6px 0 #0002}
+#pay h2{font-size:28px}#tray{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;min-height:64px;margin:10px 0;padding:8px;border-radius:18px;background:#e9c98f;box-shadow:inset 0 4px 0 #c99b55}
+#sum{font-size:20px;font-weight:800;margin-bottom:10px}
+.coin{border-radius:50%;display:grid;place-items:center;font-family:Lalezar,"Baloo Bhaijaan 2",sans-serif;color:#5b3200;background:#ffc62e;box-shadow:inset 0 0 0 5px #ffe28a,inset 0 0 0 7px #dd9a12,0 4px 0 #b97700;padding:4px 0 0}
+.coin.c5{background:#f0a35c;box-shadow:inset 0 0 0 5px #ffd0a3,inset 0 0 0 7px #bf6a24,0 4px 0 #9a4f14}.coin.c1{background:#cfd8df;box-shadow:inset 0 0 0 5px #f2f6f8,inset 0 0 0 7px #8f9ea9,0 4px 0 #74838e;color:#2d3a43}
+#purse{display:flex;gap:16px;justify-content:center;align-items:center;direction:ltr}#purse .coin{width:76px;height:76px;font-size:36px}#purse .coin:active{transform:scale(.92)}#purse .coin.hint{animation:h .8s infinite alternate}@keyframes h{to{transform:scale(1.14)}}
+#tray .coin{width:42px;height:42px;font-size:20px}
+@media(max-height:560px){#look{padding:10px 16px 12px}#look h2{font-size:26px}#look p{margin:0 0 8px;font-size:16px}#pay{padding:8px 12px 12px}#tray{min-height:50px;margin:4px 0}#purse .coin{width:58px;height:58px;font-size:28px}}
+</style>
+<div id="bot"></div>
+<style>
+#start{position:fixed;inset:0;display:grid;place-items:end center;padding:16px;overflow:auto}
+#card{width:min(100%,560px);background:#fff;border-radius:32px;padding:22px 22px 24px;text-align:center;box-shadow:0 8px 0 #0002}
+#card h1{font-size:clamp(36px,8vw,48px)}#card p{margin:4px 0 14px}
+#name{width:100%;height:54px;border-radius:18px;border:3px solid var(--ink);background:var(--cream);color:var(--ink);font:inherit;font-size:19px;text-align:center;margin-bottom:16px;user-select:text;-webkit-user-select:text}#name::placeholder{color:#7a5a48}
+#card .btn{flex-direction:column;gap:0;line-height:1.25;padding:12px}#card small{font-size:15px;font-weight:700}
+#reset{margin-top:14px;background:none;text-decoration:underline;font-size:15px;min-height:44px;padding:0 12px}
+#fade{position:fixed;inset:0;background:var(--red);clip-path:circle(0 at 50% 50%);transition:clip-path .28s;pointer-events:none}#fade.on{clip-path:circle(150% at 50% 50%)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<div id="start"><div id="card"><h1>محل الألعاب</h1><p id="load">اشتروا اللعب، جرّبوها، والعبوا بيها كلها</p>
+<label class="sr" for="name">اسم صاحب المحل</label><input id="name" maxlength="12" autocomplete="off" placeholder="اسم صاحب المحل (لو حابين)">
+<div class="row"><button class="btn y" id="go-s">من ٣ إلى ٥ سنين<small>سهل ومعاه مساعدة</small></button><button class="btn" id="go-b">من ٦ إلى ٩ سنين<small>عدّ وتفكير أكتر</small></button></div>
+<button id="reset" hidden>نبدأ من الأول</button></div></div>
+<div id="info" hidden><div role="dialog" aria-labelledby="ih"><h2 id="ih">بنكسب العملات إزاي؟</h2><ul><li><svg width="40" height="40" viewBox="0 0 24 24"><path fill="#ffb800" stroke="#b97700" stroke-linejoin="round" d="M12 2.500l2.900 6.100 6.600.900-4.800 4.600 1.200 6.600L12 17.500l-5.900 3.200 1.200-6.600L2.500 9.500l6.600-.900z"/></svg>كل نجمة نكسبها<span>عملة</span></li><li><svg width="40" height="40" viewBox="0 0 24 24"><path fill="#ff7fa5" d="M4 11h16v10H4z"/><path fill="#ffc62e" d="M3 7h18v4H3zM10 7h4v14h-4z"/></svg>كل مرحلة نخلّصها<span>٥ عملات</span></li><li><svg width="40" height="40" viewBox="0 0 24 24"><path fill="#fff" stroke="#3a1d12" stroke-width="1.600" d="M4 6h16v14H4z"/><path fill="#d9331f" d="M4 5h16v5H4z"/></svg>هدية كل يوم في المحل<span>١٠ عملات</span></li></ul><button class="btn t">فهمنا!</button></div></div>
+<nav class="sr" id="list" aria-label="اللعب" hidden></nav><div id="fade"></div>
+<script src="three.min.js"></script><script src="toys.js"></script><script src="plays.js"></script><script src="more.js"></script><script src="game.js"></script>
+</body></html>
