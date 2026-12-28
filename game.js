@@ -1,7 +1,7 @@
 'use strict';
 {
 const $=i=>document.getElementById(i), num=n=>Number(n).toLocaleString('ar-EG'), SAVE='toyshop-v1', coins=n=>n===1?'عملة واحدة':n===2?'عملتين':num(n)+(n<11?' عملات':' عملة');
-let S={coins:12,own:[],small:true,mute:false,name:'',eggs:[],won:false,started:false,lv:{},dep:0,day:'',deco:[0],room:0};
+let S={coins:8,own:[],small:true,mute:false,name:'',eggs:[],won:false,started:false,lv:{},dep:0,day:'',deco:[0],room:0};
 const load=d=>{for(const k in S)if(d&&typeof d[k]===typeof S[k])S[k]=d[k];S.lv=S.lv||{};for(const i in S.lv)S.lv[i]=clamp(S.lv[i]|0,1,LV+1);S.dep=clamp(S.dep|0,0,2);S.room=ROOMS[S.room]?S.room:0;if(!Array.isArray(S.deco)||!S.deco.length)S.deco=[0];S.own=[...new Set(S.own)].filter(i=>Play[i]);S.name=S.name.slice(0,12)};
 try{load(JSON.parse(localStorage.getItem(SAVE)))}catch(e){}
 const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)};
@@ -60,7 +60,7 @@ function shop(){wipe();mode='shop';ui();sky('#ffcf4a');const L=CAT.filter(c=>c.d
   const tot=y0+h+2.2;layout=()=>{if(wide!==isWide()){wide=isWide();shop();return}wide?fit(w+5.7,tot+.15,[cx-1.95,tot/2,.3],.03):fit(w+1.2,tot+.2,[0,tot/2,.5],.03)};bar();layout();sun.position.set(-4,13,13);sun.target.position.set(0,3,0);still()}
 const isWide=()=>W/H>1.02;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
-function bar(){const b=$('bot');b.innerHTML='<div id="deps">'+DEPS.map((d,i)=>`<button id="dep${i}" aria-pressed="${S.dep===i}">${d}</button>`).join('')+'</div>'+(S.day!==today()?`<button id="gift" class="btn w">${I(IC.gift,30)} هدية النهاردة</button>`:'');DEPS.forEach((d,i)=>$('dep'+i).onclick=()=>{if(S.dep!==i)go(()=>{S.dep=i;save();shop();speak(d)})});if($('gift'))$('gift').onclick=()=>{S.day=today();addCoins(10);$('gift').remove();party();say('هدية النهاردة: ١٠ عملات! تعالوا بكرة لهدية جديدة');layout()}}
+function bar(){const b=$('bot');b.innerHTML='<div id="deps">'+DEPS.map((d,i)=>`<button id="dep${i}" aria-pressed="${S.dep===i}">${d}</button>`).join('')+'</div>'+(S.day!==today()?`<button id="gift" class="btn w">${I(IC.gift,30)} هدية اليوم</button>`:'')+`<button id="b-ad-coins" class="btn t" style="min-height:50px;font-size:17px">🎬 +١٥ عملة (إعلان)</button>`;DEPS.forEach((d,i)=>$('dep'+i).onclick=()=>{if(S.dep!==i)go(()=>{S.dep=i;save();shop();speak(d)})});if($('gift'))$('gift').onclick=()=>{S.day=today();addCoins(5);$('gift').remove();party();say('هدية النهاردة: ٥ عملات! تعالوا بكرة لهدية جديدة');layout()};$('b-ad-coins').onclick=()=>{if(!window.GameAds)return;GameAds.showReward(()=>{addCoins(15);party();say('مبروك! كسبتوا ١٥ عملة من الفيديو');if(mode==='shop')shop()})}}
 /* صورة صغيرة لكل لعبة (لكروت الذاكرة) */
 const thumbs={};function thumb(id){if(thumbs[id])return thumbs[id];const rt=new T.WebGLRenderTarget(192,192,{type:T.HalfFloatType,samples:4}),q=new T.Scene(),d=display(id,1.7);q.environment=sc.environment;q.add(new T.HemisphereLight('#ffffff','#ffdcae',1.1));const l=new T.DirectionalLight('#fff3dc',1.8);l.position.set(-3,6,6);q.add(l,d);const cm=new T.OrthographicCamera(-1,1,1,-1,.1,20);const b=new T.Box3().setFromObject(d).getCenter(new T.Vector3());cm.position.set(0,b.y+1,8);cm.lookAt(0,b.y,0);const a=rn.shadowMap.autoUpdate,c0=new T.Color(),o=rn.getClearAlpha();rn.getClearColor(c0);rn.shadowMap.autoUpdate=false;rn.setClearColor(0,0);rn.setRenderTarget(rt);rn.clear();rn.render(q,cm);rn.setRenderTarget(null);rn.setClearColor(c0,o);rn.shadowMap.autoUpdate=a;return thumbs[id]=rt.texture}let layout=()=>{};const still=()=>{rn.shadowMap.autoUpdate=false;rn.shadowMap.needsUpdate=true};
 
@@ -71,7 +71,7 @@ function open(id,after){if(!CAT.find(q=>q.id===id))return;wipe();mode='look';ui(
   layout=()=>fit(4.3,4,[0,1.75,0],.13);const b=$('bot');b.innerHTML=`<div id="look"><h2></h2><p></p><div class="row"></div></div>`;b.querySelector('h2').textContent=c.n;b.querySelector('p').textContent=c.d;const r=b.querySelector('.row');
   const cur=S.lv[id]||1;
   if(own){const n=Math.min(cur,LV);r.innerHTML=`<button class="btn t" id="b-play">${cur>LV?'نلعب تاني':cur>1?'نكمّل المرحلة '+num(n):'نبدأ المرحلة ١'}</button>`;$('b-play').onclick=()=>go(()=>start(id,false,n));const g=document.createElement('div');g.id='lvs';g.innerHTML=Array.from({length:LV},(_,i)=>{const L=i+1,k=L<cur?'done':L===cur?'now':'lock';return `<button class="${k}" data-l="${L}" aria-label="المرحلة ${num(L)}${k==='lock'?' مقفولة':''}"${k==='lock'?' disabled':''}>${k==='lock'?I(IC.lock,20):num(L)}${k==='done'?star(1,16):''}</button>`}).join('');g.onclick=e=>{const L=+e.target.closest('button')?.dataset.l;if(L&&L<=cur)go(()=>start(id,false,L))};r.before(g)}
-  else{const need=c.p-S.coins;r.innerHTML=`<button class="btn y" id="b-try">نجرّبها ببلاش</button>`+(need<=0?`<button class="btn" id="b-buy">نشتريها ${coin(num(c.p),38)}</button>`:'');if(need>0){const m=document.createElement('div');m.id='save';m.innerHTML=`<div><b style="width:${S.coins/c.p*100}%"></b></div><span>تمنها ${coins(c.p)}، ناقصنا ${num(need)}</span>`;r.before(m)}$('b-try').onclick=()=>go(()=>start(id,true,1));if($('b-buy'))$('b-buy').onclick=()=>pay(c)}
+  else{const need=c.p-S.coins;r.innerHTML=`<button class="btn y" id="b-try">نجرّبها ببلاش</button>`+(need<=0?`<button class="btn" id="b-buy">نشتريها ${coin(num(c.p),38)}</button>`:`<button class="btn t" id="b-ad-buy">🎬 +١٥ عملة (إعلان)</button>`);if(need>0){const m=document.createElement('div');m.id='save';m.innerHTML=`<div><b style="width:${S.coins/c.p*100}%"></b></div><span>تمنها ${coins(c.p)}، ناقصنا ${num(need)}</span>`;r.before(m)}$('b-try').onclick=()=>go(()=>start(id,true,1));if($('b-buy'))$('b-buy').onclick=()=>pay(c);if($('b-ad-buy'))$('b-ad-buy').onclick=()=>{if(!window.GameAds)return;GameAds.showReward(()=>{addCoins(15);party();open(id,'كسبتوا ١٥ عملة!')})}}
   layout();sun.position.set(-4,9,8);sun.target.position.set(0,1,0);rn.shadowMap.autoUpdate=true;speak(after||c.n+'. '+c.d);if(after)b.querySelector('p').textContent=after}
 
 /* الدفع بالعد */
@@ -106,14 +106,14 @@ function start(id,trial,L=1){wipe();mode='play';ui();const b=$('bot');rn.shadowM
   sun.position.set(-5,12,8);sun.target.position.set(0,0,0);play=Play[id](c);layout();
 }
 /* نهاية المرحلة: كل نجمة عملة، وهدية ٥ عملات أول مرة (و٢ لو المرحلة اتلعبت قبل كده) */
-function finish(id,trial,L,n){const c=CAT.find(q=>q.id===id),old=S.lv[id]||1,first=!trial&&L>=old,gift=trial?0:first?5:2;if(first)S.lv[id]=L+1;S.coins+=gift;save();showCoins();if(gift)sfx('coin');say('');$('goal').hidden=true;
+function finish(id,trial,L,n){const c=CAT.find(q=>q.id===id),old=S.lv[id]||1,first=!trial&&L>=old,gift=trial?0:first?3:1;if(first)S.lv[id]=L+1;S.coins+=gift;save();showCoins();if(gift)sfx('coin');say('');$('goal').hidden=true;
   const b=$('bot'),own=S.own.includes(id),can=CAT.filter(q=>!S.own.includes(q.id)&&q.p<=S.coins).sort((a,b)=>b.p-a.p)[0],last=L>=LV;const t=trial?'برافو! عجبتكم؟':last&&first?'خلّصتوا كل المراحل!':'خلّصتوا المرحلة '+num(L)+'!';
   b.innerHTML=`<div id="look"><h2>${t}</h2><div id="won"><span>${star(1,28)} ${n===2?'نجمتين':num(n)+(n<11?' نجوم':' نجمة')} = ${coin(num(n),36)}</span>${gift?`<span>${I(IC.gift,30)} هدية المرحلة = ${coin(num(gift),36)}</span>`:''}</div><div class="row"></div></div>`;const r=b.querySelector('.row'),add=(cl,tx,f)=>{const e=document.createElement('button');e.className='btn '+cl;e.textContent=tx;e.onclick=()=>go(f);r.append(e)};
   if(trial){if(S.coins>=c.p)add('','نشتريها',()=>{open(id);pay(c)});else add('','نكسب كمان',()=>start(id,true,1));add('w','نرجع المحل',shop)}
   else{if(!last)add('t','المرحلة '+num(L+1),()=>start(id,false,L+1));else add('t','نختار مرحلة',()=>open(id));if(can)add('y','نشتري '+can.n,()=>{S.dep=can.dep;open(can.id)});else add('w','نعيدها',()=>start(id,false,L))}
-  speak(t+(gift?' كسبتوا '+coins(n+gift):''));layout()}
+  const tot=n+gift;if(tot>0){const db=document.createElement('button');db.className='btn t';db.textContent='🎬 ضاعف المكافأة ×٢ (إعلان)';db.onclick=()=>{if(!window.GameAds||db.disabled)return;GameAds.showReward(()=>{db.disabled=true;db.textContent='تم مضاعفة العملات ✓';addCoins(tot);party()})};r.append(db)}speak(t+(gift?' كسبتوا '+coins(n+gift):''));layout()}
 /* شرح الفلوس */
-function info(){sfx('pop');$('info').hidden=false;speak('كل نجمة بعملة. كل مرحلة تخلصوها عليها هدية خمس عملات. وكل يوم في المحل هدية عشر عملات')}
+function info(){sfx('pop');$('info').hidden=false;speak('كل نجمة بعملة. كل مرحلة تخلصوها عليها هدية تلات عملات. وكل يوم هدية خمس عملات، وكمان تقدروا تكسبوا ١٥ عملة بفيديو')}
 
 /* الواجهة والتنقل */
 function ui(){$('top').hidden=!$('start').hidden;for(const[k,m]of[['t-shop','shop'],['t-room','room']])$(k).setAttribute('aria-pressed',mode===m);$('mute').innerHTML=I(S.mute?IC.off:IC.on,28);$('cn').textContent=num(S.coins);$('list').hidden=!(mode==='shop');$('info').hidden=true;snap=true}
